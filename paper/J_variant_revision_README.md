@@ -1,11 +1,12 @@
 # EF-GBTSVM-J revision
 
-current draft: J_variant_revision_v4.pdf (earlier versions kept for audit).
+current draft: J_variant_revision_v5.pdf (earlier versions kept for audit).
 
-The current draft is 20 pages, with compile-ready source in
-`J_variant_revision_v4_source.zip`; see `README_FOR_J_REVISION_v4.md` inside it for what
-changed, the checks run and the known limits (page count above 18; Results figures
-12 to 16 trail their text). v3 remains at `J_variant_revision_v3.pdf` (19 pages) and
+The current draft is 21 pages, with compile-ready source in
+`J_variant_revision_v5_source.zip`; see `README_FOR_J_REVISION_v5.md` inside it for what
+changed, the checks run and the known limits (page count above 18; sparse appendix
+pages). v5 moves the former Results Figs. 12 to 16 into Appendix A. v4 remains at
+`J_variant_revision_v4.pdf` (20 pages). v3 remains at `J_variant_revision_v3.pdf` (19 pages) and
 v2 at `J_variant_revision_v2.pdf`
 (16 pages) and the first draft at `J_variant_revision_EF-GBTSVM-J.pdf` (14 pages),
 each with its own source zip.
