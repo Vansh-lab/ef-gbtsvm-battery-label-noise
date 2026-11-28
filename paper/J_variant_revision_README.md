@@ -1,11 +1,13 @@
 # EF-GBTSVM-J revision
 
-current draft: J_variant_revision_v5.pdf (earlier versions kept for audit).
+current draft: J_variant_revision_v6.pdf (+ supplementary: J_variant_revision_v6_supplementary.pdf; earlier versions kept for audit).
 
-The current draft is 21 pages, with compile-ready source in
-`J_variant_revision_v5_source.zip`; see `README_FOR_J_REVISION_v5.md` inside it for what
-changed, the checks run and the known limits (page count above 18; sparse appendix
-pages). v5 moves the former Results Figs. 12 to 16 into Appendix A. v4 remains at
+The current draft is 17 pages plus a 4-page supplementary PDF, with compile-ready source for
+both in `J_variant_revision_v6_source.zip`; see `README_FOR_J_REVISION_v6.md` inside it for
+what changed, the checks run and the known limits. v6 keeps only the 0% and 4.28%--4.36%
+results in the main paper (Figs. 1-16, Tables 1-7) and moves Tables A.8/A.9 and the
+all-conditions figures to the supplement as S1-S4. v5 remains at `J_variant_revision_v5.pdf`
+(21 pages, Results Figs. 12 to 16 in Appendix A). v4 remains at
 `J_variant_revision_v4.pdf` (20 pages). v3 remains at `J_variant_revision_v3.pdf` (19 pages) and
 v2 at `J_variant_revision_v2.pdf`
 (16 pages) and the first draft at `J_variant_revision_EF-GBTSVM-J.pdf` (14 pages),
