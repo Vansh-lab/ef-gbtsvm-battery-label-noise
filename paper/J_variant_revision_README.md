@@ -1,10 +1,26 @@
 # EF-GBTSVM-J revision
 
-Current draft: `J_variant_revision_v2.pdf`; earlier versions kept for audit.
+Current draft: `J_variant_revision_v3.pdf`; earlier versions kept for audit.
 
-The current draft is 16 pages, with compile-ready source in
-`J_variant_revision_v2_source.zip`. The first draft remains at
-`J_variant_revision_EF-GBTSVM-J.pdf` (14 pages) with `J_variant_revision_source.zip`.
+The current draft is 19 pages, with compile-ready source in
+`J_variant_revision_v3_source.zip`. v2 remains at `J_variant_revision_v2.pdf`
+(16 pages) and the first draft at `J_variant_revision_EF-GBTSVM-J.pdf` (14 pages),
+each with its own source zip.
+
+v3 changes layout and placement only; no result value, table title, figure data, main
+model or noise condition was altered. Captions follow the reference paper's style
+("Fig. N." under figures, "Table N." above tables). Four figures were added from the
+existing result CSVs — accuracy of all eleven models at all thirty recorded conditions,
+an average-rank diagram over those conditions, the three stress conditions, and
+training-minus-test accuracy — and every figure now sits in the section where its text
+first mentions it, with an explanation paragraph on the same page.
+
+Two things are worth knowing before reading it. The paper is 19 pages rather than 18:
+cutting further would have meant shrinking figures that are already below a 6 pt print
+size, so the page count was kept instead. And thirteen of the twenty-seven placed figure
+files carry lettering under 6 pt at print size, the smallest near 4 pt; these are
+pre-rendered artefacts inherited from v1 and v2, and regenerating them at their printed
+size is a separate task that has not been done.
 
 v2 corrects three baseline ranks at 4.28% that a floating-point comparison had inflated
 (random forest BACC 4 to 3, MLP F1 3 to 2, RBF-SVM F1 9 to 8), repairs a boxplot figure
