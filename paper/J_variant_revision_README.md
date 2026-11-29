@@ -1,9 +1,17 @@
 # EF-GBTSVM-J revision
 
-current draft: J_variant_revision_v11.pdf (+ supplementary: J_variant_revision_v11_supplementary.pdf; earlier versions kept for audit).
+current draft: J_variant_revision_v12.pdf (+ supplementary: J_variant_revision_v12_supplementary.pdf; earlier versions kept for audit).
 
-The current draft is 16 pages plus a 3-page supplementary PDF, with compile-ready source for
-both in `J_variant_revision_v11_source.zip`; see `README_FOR_J_REVISION_v11.md` inside it for
+**Word versions (editable, same content as the PDFs):** `J_variant_revision_v12.docx` and `J_variant_revision_v12_supplementary.docx`,
+built from the same LaTeX source (A4, two columns, numbered headings and equations, native tables, live DOI links).
+
+v12 is v11 with (1) eleven main-paper paragraphs and one supplement paragraph that LaTeX had merged into long blocks now separated
+(words, numbers, tables and figures unchanged), (2) the Word versions, and (3) a correction: the v11 *supplementary* PDF still carried the
+original (un-humanised) wording because a build script overwrote the humanised text; v12 re-applies it and the verifier now checks it.
+Compile-ready source for both PDFs is in `J_variant_revision_v12_source.zip`; see `README_FOR_J_REVISION_v12.md` inside it.
+
+The v11 description follows (v12 keeps all of it). The current draft is 16 pages plus a 3-page supplementary PDF, with compile-ready
+source for both in `J_variant_revision_v11_source.zip`; see `README_FOR_J_REVISION_v11.md` inside it for
 what changed, the checks run and the known limits. v11 compares **twelve** classifiers and ranks
 EF-GBTSVM-J among them: the nine granular-ball models of the EF-GBTSVM family (EF-GBTSVM-J, -PF,
 -L8, -W, -L, -A, EF-GBTSVM, HF-GBTSVM, GBTSVM) plus three further models — a sample-level enhanced
