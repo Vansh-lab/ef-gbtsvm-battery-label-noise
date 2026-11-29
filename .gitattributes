@@ -1,0 +1,6 @@
+# keep the frozen within-family protocol and runner byte-identical to the SHA-256 in PREREG_FINEGRID6.sha256
+PREREG_FINEGRID6.md -text
+PREREG_FINEGRID6.sha256 -text
+PREREG_FINEGRID6_ADDENDUM.md -text
+PREREG_FINEGRID6_ADDENDUM.sha256 -text
+run_finegrid6.py -text

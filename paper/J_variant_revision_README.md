@@ -1,6 +1,6 @@
 # EF-GBTSVM-J revision
 
-current draft: J_variant_revision_v8.pdf (+ supplementary: J_variant_revision_v6_supplementary.pdf, unchanged; earlier versions kept for audit).
+current draft: J_variant_revision_v9.pdf (+ supplementary: J_variant_revision_v9_supplementary.pdf; earlier versions kept for audit).
 
 The current draft is 17 pages plus a 4-page supplementary PDF, with compile-ready source for
 both in `J_variant_revision_v6_source.zip`; see `README_FOR_J_REVISION_v6.md` inside it for

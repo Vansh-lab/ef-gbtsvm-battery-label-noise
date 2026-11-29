@@ -1,0 +1,28 @@
+frozen hashes OK
+PREREG_FINEGRID6.md and run_finegrid6.py match PREREG_FINEGRID6.sha256
+636 samples, 12 features, class balance [359 277]; folds=4; n_iter=150; models=['EF-GBTSVM', 'EF-GBTSVM-W', 'EF-GBTSVM-L', 'EF-GBTSVM-A', 'EF-GBTSVM-L8']
+  fold 0: flipped 20/468 (4.27%)
+run0 EF-GBTSVM     ACC=97.62 BACC=97.24 F1=96.92 AUC=99.94 fit=4.84s  {'purity': 0.98, 'n_hidden': 103, 'activation': 1, 'C1': 0.01}
+run0 EF-GBTSVM-W   ACC=97.62 BACC=97.24 F1=96.92 AUC=99.96 fit=0.03s  {'purity': 0.75, 'n_hidden': 63, 'activation': 3, 'C1': 0.01}
+run0 EF-GBTSVM-L   ACC=97.62 BACC=97.24 F1=96.92 AUC=99.96 fit=0.03s  {'purity': 0.75, 'n_hidden': 63, 'activation': 3, 'C1': 0.01}
+run0 EF-GBTSVM-A   ACC=97.62 BACC=97.24 F1=96.92 AUC=99.96 fit=0.09s  {'n_hidden': 103, 'activation': 2, 'C1': 1e-05}
+run0 EF-GBTSVM-L8  ACC=97.62 BACC=96.97 F1=96.88 AUC=99.91 fit=2.61s  {'purity': 0.98, 'n_hidden': 103, 'activation': 1, 'C1': 0.0001}
+  fold 1: flipped 20/468 (4.27%)
+run1 EF-GBTSVM     ACC=99.40 BACC=99.54 F1=99.53 AUC=100.00 fit=2.02s  {'purity': 0.98, 'n_hidden': 183, 'activation': 3, 'C1': 0.01}
+run1 EF-GBTSVM-W   ACC=96.43 BACC=95.00 F1=97.30 AUC=100.00 fit=0.41s  {'purity': 0.95, 'n_hidden': 183, 'activation': 2, 'C1': 1e-05}
+run1 EF-GBTSVM-L   ACC=96.43 BACC=95.00 F1=97.30 AUC=100.00 fit=0.39s  {'purity': 0.95, 'n_hidden': 183, 'activation': 2, 'C1': 1e-05}
+run1 EF-GBTSVM-A   ACC=97.02 BACC=95.83 F1=97.74 AUC=100.00 fit=0.21s  {'n_hidden': 143, 'activation': 3, 'C1': 0.0001}
+run1 EF-GBTSVM-L8  ACC=99.40 BACC=99.54 F1=99.53 AUC=100.00 fit=2.03s  {'purity': 0.98, 'n_hidden': 183, 'activation': 3, 'C1': 0.01}
+  fold 2: flipped 20/468 (4.27%)
+run2 EF-GBTSVM     ACC=97.62 BACC=95.56 F1=95.35 AUC=100.00 fit=2.33s  {'purity': 0.98, 'n_hidden': 183, 'activation': 3, 'C1': 10}
+run2 EF-GBTSVM-W   ACC=91.07 BACC=91.79 F1=84.85 AUC=98.46 fit=0.03s  {'purity': 0.75, 'n_hidden': 103, 'activation': 1, 'C1': 0.0001}
+run2 EF-GBTSVM-L   ACC=91.07 BACC=91.79 F1=84.85 AUC=98.46 fit=0.03s  {'purity': 0.75, 'n_hidden': 103, 'activation': 1, 'C1': 0.0001}
+run2 EF-GBTSVM-A   ACC=91.07 BACC=91.79 F1=84.85 AUC=98.46 fit=0.08s  {'n_hidden': 103, 'activation': 1, 'C1': 1e-05}
+run2 EF-GBTSVM-L8  ACC=98.81 BACC=99.19 F1=97.83 AUC=100.00 fit=2.43s  {'purity': 0.98, 'n_hidden': 23, 'activation': 3, 'C1': 0.0001}
+  fold 3: flipped 21/504 (4.17%)
+run3 EF-GBTSVM     ACC=81.82 BACC=79.31 F1=73.91 AUC=98.04 fit=2.27s  {'purity': 0.98, 'n_hidden': 63, 'activation': 2, 'C1': 100}
+run3 EF-GBTSVM-W   ACC=96.21 BACC=96.62 F1=95.87 AUC=99.93 fit=0.92s  {'purity': 0.95, 'n_hidden': 103, 'activation': 1, 'C1': 0.1}
+run3 EF-GBTSVM-L   ACC=96.21 BACC=96.62 F1=95.87 AUC=99.93 fit=0.93s  {'purity': 0.95, 'n_hidden': 103, 'activation': 1, 'C1': 0.1}
+run3 EF-GBTSVM-A   ACC=94.70 BACC=95.27 F1=94.31 AUC=100.00 fit=0.08s  {'n_hidden': 183, 'activation': 2, 'C1': 0.0001}
+run3 EF-GBTSVM-L8  ACC=75.76 BACC=72.41 F1=61.90 AUC=99.98 fit=0.21s  {'purity': 0.925, 'n_hidden': 183, 'activation': 10, 'C1': 0.1}
+=== finished N428 (20 rows) ===

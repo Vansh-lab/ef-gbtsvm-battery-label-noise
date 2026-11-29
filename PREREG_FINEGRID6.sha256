@@ -1,0 +1,4 @@
+# SHA-256 freeze for the within-family run (written before any fit of this run)
+# 2026-11-29T16:23Z (hash of this run's protocol and runner)
+a2a0f6e67c013b2d194a7ecae0ceca62b1bc02d212ad3433d59a8dce848493d8  PREREG_FINEGRID6.md
+0c5112790df25f771dc368ba8013da9c2775ee497c3c7041e6b3d0198edbbeb4  run_finegrid6.py
