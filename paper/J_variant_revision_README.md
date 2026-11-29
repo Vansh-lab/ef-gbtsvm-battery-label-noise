@@ -1,18 +1,24 @@
 # EF-GBTSVM-J revision
 
-current draft: J_variant_revision_v10.pdf (+ supplementary: J_variant_revision_v10_supplementary.pdf; earlier versions kept for audit).
+current draft: J_variant_revision_v11.pdf (+ supplementary: J_variant_revision_v11_supplementary.pdf; earlier versions kept for audit).
 
 The current draft is 16 pages plus a 3-page supplementary PDF, with compile-ready source for
-both in `J_variant_revision_v10_source.zip`; see `README_FOR_J_REVISION_v10.md` inside it for
-what changed, the checks run and the known limits. v10 restricts the whole paper to the nine
-granular-ball models of the EF-GBTSVM family (EF-GBTSVM-J, -PF, -L8, -W, -L, -A, EF-GBTSVM,
-HF-GBTSVM, GBTSVM) and ranks them among those nine only: the earlier eleven-model benchmark
-(random forest, XGBoost, MLP, RVFL, RBF-SVM, EF-TSVM, TSVM, single-feature threshold), its
-tables and figures, and the seventeen-model supplement table are not shown in this draft. The
-supplement keeps the thirty-condition record for the three family models run at every condition
-(J, GBTSVM, HF-GBTSVM). Every number comes from `results/finegrid6_family9_summary.csv` and the
-recorded condition CSVs; nothing in v1-v9 is deleted. v9 remains at `J_variant_revision_v9.pdf`
-(17 pages, eleven-model benchmark plus the nine-model within-family table). v6 keeps only the 0% and 4.28%--4.36%
+both in `J_variant_revision_v11_source.zip`; see `README_FOR_J_REVISION_v11.md` inside it for
+what changed, the checks run and the known limits. v11 compares **twelve** classifiers and ranks
+EF-GBTSVM-J among them: the nine granular-ball models of the EF-GBTSVM family (EF-GBTSVM-J, -PF,
+-L8, -W, -L, -A, EF-GBTSVM, HF-GBTSVM, GBTSVM) plus three further models — a sample-level enhanced
+twin SVM without balls (EF-TSVM), an RBF-kernel SVM (RBF-SVM) and a single-feature threshold. The
+other five benchmark models (random forest, XGBoost, MLP, RVFL and the bare TSVM) are not shown.
+On clean labels J is first of the twelve on ACC, BACC and F1 and third on AUC (behind EF-TSVM at
+100.00% and HF-GBTSVM); at the 4.28% pattern it is first on all four. The supplement shows the six
+models run at every condition (J, GBTSVM, HF-GBTSVM, EF-TSVM, RBF-SVM, single-feature threshold)
+across the thirty-condition record. Every number comes from `results/finegrid6_twelve_summary.csv`
+(built by `finegrid6_twelve.py`, which re-uses the exact rounding and ranking rule, so the nine
+family rows are byte-identical to v10) and the recorded condition CSVs. The whole paper's prose was
+rewritten for a plainer, more natural register under a token-for-token check that preserves every
+number, citation, cross-reference and result value. Nothing in v1-v10 is deleted. v10 remains at
+`J_variant_revision_v10.pdf` (nine granular-ball models only); v9 at `J_variant_revision_v9.pdf`
+(eleven-model benchmark plus the nine-model within-family table). v6 keeps only the 0% and 4.28%--4.36%
 results in the main paper (Figs. 1-16, Tables 1-7) and moves Tables A.8/A.9 and the
 all-conditions figures to the supplement as S1-S4. v5 remains at `J_variant_revision_v5.pdf`
 (21 pages, Results Figs. 12 to 16 in Appendix A). v4 remains at
