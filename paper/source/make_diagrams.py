@@ -1,4 +1,4 @@
-"""Draw the two diagrams of the paper: the workflow (Fig. 1) and the EF-GBTSVM-J architecture (Fig. 5).
+"""Draw the two diagrams of the paper: the workflow (Fig. 1) and the EF-GBTSVM-J architecture (Fig. 7).
 
     python make_diagrams.py        # writes figures/fig_workflow.pdf and figures/fig_j_architecture.pdf
 
@@ -48,12 +48,12 @@ for x, t, l, c in stages:
     box(ax, x, .31, .29, .48, t, l, c)
 arrow(ax, .318, .55, .348, .55)
 arrow(ax, .648, .55, .678, .55)
-ax.text(.5, .16, "4.28%–4.36% are nine requested rates but one identical integer-flip realization (20, 20, 20, 21).", ha="center", fontsize=6.7, color=RED)
+ax.text(.5, .16, "4.28%–4.36% are nine nominal rates but one identical integer-flip realization (20, 20, 20, 21).", ha="center", fontsize=6.7, color=RED)
 ax.text(.5, .08, "The J variant and the favourable noise realization were selected post hoc; results are exploratory.", ha="center", fontsize=6.5, color=RED)
 fig.savefig(OUT / "fig_workflow.pdf")
 plt.close(fig)
 
-# ---- Fig. 5: the computational path of EF-GBTSVM-J
+# ---- Fig. 7: the computational path of EF-GBTSVM-J
 fig, ax = canvas(7.1, 3.35)
 ax.text(.5, .96, "EF-GBTSVM-J†: adaptive purity with an enhanced granular-ball twin SVM", ha="center", va="top", fontsize=9.2, fontweight="bold", color=NAVY)
 steps = [(.025, "Outer LOBO", ["3 cells train", "1 cell held out"], BLUE),
@@ -65,7 +65,7 @@ for x, t, l, c in steps:
     box(ax, x, .63, .17, .23, t, l, c)
 for x in [.195, .39, .585, .78]:
     arrow(ax, x, .745, x + .022, .745)
-box(ax, .08, .21, .37, .25, "Grouped inner CV", ["Choose Δ, C₁, hidden units and activation", "using training cells only; BACC scoring"], TEAL)
+box(ax, .08, .21, .37, .25, "Grouped inner CV", ["Choose Δ, d, hidden units and activation", "using training cells only; BACC scoring"], TEAL)
 box(ax, .55, .21, .37, .25, "One held-out evaluation", ["Apply the fitted J model once", "to the untouched battery"], BLUE)
 arrow(ax, .5, .61, .28, .48)
 arrow(ax, .70, .61, .72, .48)

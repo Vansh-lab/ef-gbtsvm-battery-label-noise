@@ -111,6 +111,7 @@ unhandled = []
 # ---- inline maths -> text with private-use markers (SUB/SUP/ITALIC on/off), decoded when runs are emitted
 SUB_ON, SUB_OFF, SUP_ON, SUP_OFF, IT_ON, IT_OFF = "\ue000", "\ue001", "\ue002", "\ue003", "\ue004", "\ue005"
 LINK_ON, LINK_MID, LINK_OFF = "\ue006", "\ue007", "\ue008"          # hyperlink: LINK_ON url LINK_MID text LINK_OFF
+CITE_ON, CITE_OFF = "\ue009", "\ue00a"                              # in-text citation [n]: blue colour
 ACCENTS = {r'\"u': "\u00fc", r'\"o': "\u00f6", r'\"a': "\u00e4", r"\'a": "\u00e1", r"\'e": "\u00e9", r"\'i": "\u00ed", r"\'o": "\u00f3", r"\'u": "\u00fa",
            r"\`e": "\u00e8", r"\`a": "\u00e0", r"\^o": "\u00f4", r"\~n": "\u00f1", r"\c c": "\u00e7", r"\ss": "\u00df", r"\&": "&"}
 SYM = {"tau": "τ", "pi": "π", "rho": "ρ", "chi": "χ", "delta": "δ", "eta": "η", "alpha": "α", "gamma": "γ", "xi": "ξ",
@@ -217,7 +218,7 @@ def cite(keys):
             nums.append(bib_num[k])
         else:
             unhandled.append("unknown cite " + k)
-    return "[" + ", ".join(str(n) for n in sorted(nums)) + "]"
+    return CITE_ON + "[" + ", ".join(str(n) for n in sorted(nums)) + "]" + CITE_OFF
 
 
 def inline(s):
@@ -621,7 +622,7 @@ def emit(p, text, size=BODY, bold=False, italic=False):
             add_hyperlink(p, text[i + 1:j], text[j + 1:k], size, bold, italic)
             pos = k + 1
         return
-    sub = sup = it = False
+    sub = sup = it = blue = False
     buf = []
 
     def flush():
@@ -637,6 +638,8 @@ def emit(p, text, size=BODY, bold=False, italic=False):
             run.font.subscript = True
         if sup:
             run.font.superscript = True
+        if blue:
+            run.font.color.rgb = RGBColor(0x00, 0x00, 0xFF)
         buf.clear()
 
     for ch in text:
@@ -652,6 +655,10 @@ def emit(p, text, size=BODY, bold=False, italic=False):
             flush(); it = True
         elif ch == IT_OFF:
             flush(); it = False
+        elif ch == CITE_ON:
+            flush(); blue = True
+        elif ch == CITE_OFF:
+            flush(); blue = False
         else:
             buf.append(ch)
     flush()
@@ -1034,6 +1041,12 @@ with zipfile.ZipFile(out_docx) as zin, zipfile.ZipFile(tmp_docx, "w", zipfile.ZI
             data = re.sub(rb"<Relationship [^>]*thumbnail[^>]*/>", b"", data)
         if item.filename == "docProps/app.xml":
             data = re.sub(rb"<Application>[^<]*</Application>", b"<Application></Application>", data)
+            # the template's statistics (1 page, 0 words, an empty title list) are placeholders: Word recomputes them when it saves
+            for tag in (b"Template", b"TotalTime", b"Pages", b"Words", b"Characters", b"Lines", b"Paragraphs",
+                        b"CharactersWithSpaces", b"AppVersion"):
+                data = re.sub(rb"\s*<" + tag + rb">[^<]*</" + tag + rb">", b"", data)
+            for tag in (b"HeadingPairs", b"TitlesOfParts"):
+                data = re.sub(rb"\s*<" + tag + rb">.*?</" + tag + rb">", b"", data, flags=re.S)
         zout.writestr(item, data)
 os.replace(tmp_docx, out_docx)
 print("wrote", out_docx)

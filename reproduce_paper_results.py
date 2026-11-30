@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Regenerate the numbers of the paper from the result files in this repository and check them against the paper.
 
-    python reproduce_paper_results.py              # prints Table 5, the thirty-condition record and every check
+    python reproduce_paper_results.py              # prints Table 5 and every check (the thirty-condition record is rebuilt and checked)
     python reproduce_paper_results.py --markdown   # also prints Table 5 as Markdown (the table shown in the README)
-    python reproduce_paper_results.py --save out/  # also writes the regenerated tables as CSV files
+    python reproduce_paper_results.py --save out/  # also writes Table 5 and the thirty-condition record as CSV files
 
 It needs only numpy and pandas and none of the NASA recordings. It starts from the raw per-fold run files the experiments wrote
 (results/*_runs.csv, the saved single-feature-threshold runs and the per-fold selection that defines EF-GBTSVM-PF), recomputes every
@@ -36,11 +36,11 @@ SUPP_CLAIMS = {
     "ACC": {"j_best_of_six": 12, "j_worst_of_six": 1, "j_beats_three_or_more": 22, "j_max": 98.47, "j_min": 63.95},
     "BACC": {"j_best_of_six": 13, "j_worst_of_six": 1, "j_beats_three_or_more": 25},
 }
-OBJECTIVE_CLAIMS = {  # 0% rerun with accuracy as the tuning objective, three models (Section 4.1)
+OBJECTIVE_CLAIMS = {  # 0% rerun with accuracy as the tuning objective, six models (Section 4.1)
     "EF-GBTSVM-J": {"ACC": 97.21, "BACC": 97.23, "F1": 97.19, "AUC": 99.98},
-    "GBTSVM": {"ACC": 96.43},
     "HF-GBTSVM": {"ACC": 95.13},
 }
+UNCHANGED_BY_OBJECTIVE = ["EF-GBTSVM-J", "GBTSVM", "EF-TSVM", "SVM", "Stump-fair"]   # same per-fold results under both objectives
 FOLD_SIZES = (468, 468, 468, 504)   # training cycles of the four leave-one-battery-out folds
 
 CHECKS = []
@@ -142,7 +142,7 @@ def record_facts(rec, col):
 
 # ------------------------------------------------------------------ Section 3.5: how the 4.28% pattern was found
 def flip_counts(pct):
-    """Training labels flipped in the four folds for a requested rate in percent (floor of rate * n, as in the runners)."""
+    """Training labels flipped in the four folds for a nominal rate in percent (floor of rate * n, as in the runners)."""
     return tuple(int((pct / 100) * n) for n in FOLD_SIZES)
 
 
@@ -255,25 +255,39 @@ def main():
           float((p44 - p437).abs().max().max()) < 1e-9 and flip_counts(4.37) == flip_counts(4.4), f"flips {flip_counts(4.4)}")
 
     # ---- Section 4.1: accuracy as the tuning objective
-    print("\n[3] Section 4.1, the 0% rerun with accuracy as the tuning objective (J, GBTSVM, HF-GBTSVM)")
-    obj = pd.read_csv(os.path.join(RES, "accuracy_objective_0pct_three_models.csv"))
+    print("\n[3] Section 4.1, the 0% rerun with accuracy as the tuning objective (the six models of the paper that the rerun contains)")
+    obj = pd.read_csv(os.path.join(RES, "accuracy_objective_0pct_six_models.csv"))
     means = obj.groupby("model")[METRICS].mean().round(2)
     print("  " + means.to_string().replace("\n", "\n  "))
     ok = all(round(float(means.loc[m, k]), 2) == v for m, d in OBJECTIVE_CLAIMS.items() for k, v in d.items())
     hf0 = float(s[(s.condition == "0%") & (s.model == "HF-GBTSVM")].iloc[0]["ACC_mean"])
-    check("values quoted in the text (J unchanged at 97.21/97.23/97.19/99.98; GBTSVM 96.43; HF-GBTSVM 96.47 -> 95.13 ACC)",
-          ok and round(hf0, 2) == 96.47, f"HF-GBTSVM under the balanced-accuracy objective: {hf0:.2f}")
+    same = []
+    for m in UNCHANGED_BY_OBJECTIVE:        # per-fold results of the archived comparison (balanced-accuracy objective) against the rerun
+        a = pf[(pf.condition == "0%") & (pf.model == m)].sort_values("run")[METRICS].values
+        b = obj[obj.model == m].sort_values("run")[METRICS].values
+        same.append(a.shape == b.shape and np.allclose(a, b, atol=1e-4, rtol=0))
+    j_ahead = all(float(means.loc["EF-GBTSVM-J", "ACC"]) > float(means.loc[m, "ACC"]) for m in SIX if m != "EF-GBTSVM-J")
+    check("values quoted in the text (J, GBTSVM, EF-TSVM, RBF-SVM and the threshold unchanged, J at 97.21/97.23/97.19/99.98; HF-GBTSVM 96.47 -> 95.13 ACC; "
+          "J ahead of the other five on ACC)",
+          ok and round(hf0, 2) == 96.47 and set(obj.model) == set(SIX) and len(obj) == 24 and all(same) and j_ahead,
+          f"HF-GBTSVM under the balanced-accuracy objective: {hf0:.2f}; unchanged per fold: {dict(zip(UNCHANGED_BY_OBJECTIVE, same))}")
 
     # ---- Section 3.5: the search for the 4.28% pattern
     print("\n[4] Section 3.5, the search that led to the 4.28% pattern")
-    nominal = ([4.2 + 0.2 * i for i in range(9)] + [4.21, 4.22, 4.23] + [4.24 + 0.01 * i for i in range(17)])
+    # round one: 4.2% to 5.8% in 0.2% steps; round two: 4.21%, 4.22%, 4.23% and also 4.3% (4.1% lies outside the band); round three: 4.24%-4.40%
+    nominal = ([4.2 + 0.2 * i for i in range(9)] + [4.21, 4.22, 4.23, 4.3] + [4.24 + 0.01 * i for i in range(17)])
     nominal = [round(p, 2) for p in nominal]
     patterns = {flip_counts(p) for p in nominal}
-    check("the 29 requested rates of 4.2%-5.8% (28 distinct: 4.4% was requested twice) give ten distinct flip-count patterns",
-          len(nominal) == 29 and len(set(nominal)) == 28 and len(patterns) == 10,
-          f"{len(nominal)} requests, {len(set(nominal))} distinct rates -> {len(patterns)} patterns")
+    twice = sorted(p for p in set(nominal) if nominal.count(p) == 2)
+    check("the 30 requests of 4.2%-5.8% (28 distinct rates: 4.3% and 4.4% were each requested twice) give ten distinct flip-count patterns",
+          len(nominal) == 30 and len(set(nominal)) == 28 and twice == [4.3, 4.4] and len(patterns) == 10,
+          f"{len(nominal)} requests, {len(set(nominal))} distinct rates, requested twice: {twice} -> {len(patterns)} patterns")
     nine = {flip_counts(round(4.28 + 0.01 * i, 2)) for i in range(9)}
-    check("4.28%-4.36% (nine rates) all flip 20, 20, 20 and 21 labels", nine == {(20, 20, 20, 21)}, f"{sorted(nine)}")
+    r3 = [round(4.24 + 0.01 * i, 2) for i in range(17)]
+    check("round three: 4.28%-4.36% (nine rates, including 4.3%) all flip 20, 20, 20 and 21 labels; 4.24%-4.27% repeat 4.2% and 4.37%-4.40% repeat 4.4% (three patterns)",
+          nine == {(20, 20, 20, 21)} and len({flip_counts(p) for p in r3}) == 3
+          and all(flip_counts(p) == flip_counts(4.2) for p in r3[:4]) and all(flip_counts(p) == flip_counts(4.4) for p in r3[13:])
+          and flip_counts(4.3) == (20, 20, 20, 21), f"{sorted(nine)}")
     rates = (42, 44, 46, 48, 50, 52, 54, 56, 58)
     runs9 = {n: pd.read_csv(os.path.join(RES, f"finegrid3_N0{n}_runs.csv")) for n in rates}
     runs428 = pd.read_csv(os.path.join(RES, "finegrid5_N428_runs.csv"))
@@ -282,8 +296,12 @@ def main():
     check("in the comparison of that time (without the oracle one-feature rule) J's mean accuracy was first at none of the nine rates 4.2%-5.8% and at one of the ten patterns",
           sum(first) == 0 and first_428, f"first at {sum(first)} of 9 rates; first at 4.28%: {first_428}")
     bacc = [n for n in rates if j_is_first(runs9[n], "BACC")]
-    check("its mean balanced accuracy was first at four of the nine rates (4.2%, 5.0%, 5.2%, 5.4%) and at five of the ten patterns",
-          bacc == [42, 50, 52, 54] and j_is_first(runs428, "BACC"), f"first at {[n / 10 for n in bacc]} and at 4.28%")
+    auc428 = runs428[runs428.model != "Stump-oracle"].groupby("model")["AUC"].mean().round(6)
+    check("its mean balanced accuracy was first at four of the nine rates (4.2%, 5.0%, 5.2%, 5.4%) and at five of the ten patterns; "
+          "at 4.28% J is first on all four metrics, jointly first on AUC",
+          bacc == [42, 50, 52, 54] and all(j_is_first(runs428, k) for k in METRICS)
+          and auc428["EF-GBTSVM-J"] == auc428.max() and int((auc428 == auc428.max()).sum()) == 2,
+          f"first at {[n / 10 for n in bacc]} and at 4.28%; {int((auc428 == auc428.max()).sum())} models share the top AUC")
 
     if args.save:
         os.makedirs(args.save, exist_ok=True)

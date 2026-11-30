@@ -20,6 +20,7 @@ import os
 import re
 import sys
 
+import numpy as np
 import pandas as pd
 import pymupdf
 
@@ -83,7 +84,7 @@ for path, col in [("tables/tab_s1_acc6.tex", "ACC_mean"), ("tables/tab_s2_bacc6.
     print(f"{os.path.basename(path)}: 30 rows, {n} numbers against the recorded results:", ok(not bad, f"{path} {bad[:2]}"), bad[:2] or "")
 
 # ---- 3. heatmap
-ftxt = pymupdf.open("figures/fig_sweep.pdf")[0].get_text()
+ftxt = pymupdf.open("figures/fig_twelve_heatmap.pdf")[0].get_text()
 miss = []
 for cond in ("0%", "4.28%"):
     for m in TWELVE:
@@ -98,7 +99,7 @@ src = io.open("main.tex", encoding="utf-8").read()
 sup = io.open("supp.tex", encoding="utf-8").read()
 facts = json.load(open("tables/supp_facts.json"))
 rg = pd.read_csv("tables/runtime_gap_values.csv", index_col=0)
-acc_obj = pd.read_csv(os.path.join(RES, "accuracy_objective_0pct_three_models.csv")).groupby("model")[["ACC", "BACC", "F1", "AUC"]].mean()
+acc_obj = pd.read_csv(os.path.join(RES, "accuracy_objective_0pct_six_models.csv")).groupby("model")[["ACC", "BACC", "F1", "AUC"]].mean()
 acc_obj.columns = [c + "_mean" for c in acc_obj.columns]
 f2 = lambda v: "%.2f" % v
 allowed = set()
@@ -132,7 +133,7 @@ for cond in ("0%", "4.28%"):
         allowed.add(f2(v))
 for m in rg.index:
     allowed |= {f2(rg.loc[m, "fit_time_s_428"]), f2(rg.loc[m, "gap_0pct"]), f2(abs(rg.loc[m, "gap_428"]))}
-for m in ("EF-GBTSVM-J", "GBTSVM", "HF-GBTSVM"):
+for m in SIX:
     for met in METRICS:
         allowed.add(f2(acc_obj.loc[m, f"{met}_mean"]))
 # supplement facts
@@ -148,7 +149,7 @@ facts_vals.add(f2(facts["acc"]["j_max"] - facts["acc"]["j_min"]))               
 P = A.pivot(index="condition", columns="model", values="ACC_mean")
 facts_vals |= {f2(v) for v in A.ACC_mean} | {f2(v) for v in A.BACC_mean}
 CONST = {"0.80", "3.5", "4.2", "4.24", "4.37", "4.40", "4.4", "4.8", "5.2", "5.8", "6.2", "7.8", "64.3", "0.016", "0.80",
-         "0.75", "0.85", "12.6", "17.9"}   # incl. noise-rate labels and the boundary-noise band/shares (checked in 6d)
+         "0.75", "0.85", "12.6", "17.9", "4.1", "4.3"}   # incl. noise-rate labels (4.1% and 4.3% are planned rates without a result) and the boundary-noise band/shares (checked in 6d)
 STRIP = re.compile(r"\\[A-Za-z]+(\{[^}]*\})?")
 
 
@@ -230,13 +231,14 @@ print("Single-feature threshold: AUC equals BACC in every fold (stated in Sectio
 _title = "A Leakage-Audited Battery Study of EF-GBTSVM-J under Retrospective Label Noise"
 _meta = [pymupdf.open(f).metadata.get("title") for f in ("main.pdf", "supp.pdf")]
 print("PDF title metadata equals the printed titles:", ok(_meta == [_title, "Supplementary material: " + _title], f"metadata {_meta}"), _meta if _meta[0] != _title else "")
-# wording that must not come back (earlier drafts, submission-system leftovers, undefined jargon)
-_stale = ["newcomers", "graphical abstract", "Phase-B", "Phase B", "pre-registered", "later in this section", "logged with the result files",
-          "XGBoost 3.1.3", "submission system", "a fraction of one reclassified", "as we do", "recorded only at", "were recorded at 0",
-          "82--100", "survives the post-hoc", "no model ends up", "common band", "initial sweep at", "nearest thing here to a real annotation error",
-          "Reference-paper", "J's gap is the smallest", "reported here in full"]
+# wording that must not appear in the compiled paper or supplement: claims the shipped files cannot support, labels used inconsistently
+_stale = ["Phase-B", "Phase B", "pre-registered", "hash-frozen", "other nine models", "behave nothing like it", "primary criterion",
+          "primary selection criterion", "twenty-nine requests", "requested rates", "Requested rates", "the requested 4.28",
+          "Nothing is left out", "Nothing recorded is left out", "protocols dated before", "first experiment", "no result of either",
+          "real annotation pipeline", "at each of which six of the twelve models were run", "the same six of the twelve models are tabulated",
+          "J's gap is the smallest"]
 _hit = [w for w in _stale if w in src or w in sup]
-print("No stale wording (newcomers, graphical abstract, Phase-B, pre-registered, ...):", ok(not _hit, f"stale {_hit}"), _hit or "")
+print("No wording that overstates the record (pre-registered, hash-frozen, requested rates, ...):", ok(not _hit, f"stale {_hit}"), _hit or "")
 _par = src[src.index(r"\subsection{What this study does differently}"):src.index(r"\subsection{Recent SOH studies")]
 _miss = [w for w in ("First,", "Second,", "Third,", "Fourth,", "Fifth,", "Sixth,") if w not in _par]
 print("The six points of Section 2.3 are numbered First ... Sixth without a gap:", ok(not _miss, f"ordinals {_miss}"), _miss or "")
@@ -252,9 +254,13 @@ print("0% margin over the single-feature threshold: 0.27 points (mean over cells
          and "rests on a net of four cycles out of 636 (J two ahead on B0005, ten ahead on B0007, eight behind on B0018)" in flat(src), f"cycles {dcyc}"))
 gapt = pd.read_csv(os.path.join(RES, "phase_b_train_gap.csv"))
 gmin = gapt.groupby(["noise_pct", "model"]).gap_clean.mean().unstack(0).idxmin()
-print("Training-minus-test gap: J lowest at 0% only, not at the 10% and 20% runs (stated in Section 4.4):",
-      ok(gmin[0] == "EF-GBTSVM-J" and gmin[10] != "EF-GBTSVM-J" and gmin[20] != "EF-GBTSVM-J"
-         and "At the 10\\% and 20\\% runs kept in the repository other models have a lower gap" in flat(src), f"gap minima {dict(gmin)}"))
+gabs = gapt.groupby(["noise_pct", "model"]).gap_clean.mean().unstack(0).abs().idxmin()
+print("Training-minus-test gap: J's signed gap is lowest at 0% only (not at the 10% and 20% runs) and smallest in magnitude at 20% (Section 4.4):",
+      ok(gmin[0] == "EF-GBTSVM-J" and gmin[10] != "EF-GBTSVM-J" and gmin[20] != "EF-GBTSVM-J" and gabs[20] == "EF-GBTSVM-J"
+         and "J's signed gap is the lowest of the ten under both conditions" in flat(src)
+         and "it argues against memorisation of the training cells, not against selection on the test cells" in flat(src)
+         and "other models have a lower signed gap (at 20\\% the smallest gap in magnitude is J's)" in flat(src),
+         f"gap minima {dict(gmin)}, smallest in magnitude {dict(gabs)}"))
 spf = facts["spread_acc"]
 print("Supplement: best-to-worst gap 4.11 (4.8%) to 45.39 (40% noise), median 11.86 / 11.58 without stress, widest four, under 6 at four:",
       ok(f2(spf["min"]) == "4.11" and spf["min_cond"] == "4.8%" and f2(spf["max"]) == "45.39" and spf["max_cond"] == "40% stress"
@@ -294,21 +300,86 @@ _prov = {"PF was the planned primary model (phase_b_analysis.py)": "Primary mode
          "4.2-5.8% sweep requested after inspecting earlier results (PREREG_FINEGRID3)": "after inspecting the existing" in _rd("PREREG_FINEGRID3_4p2_5p8.md"),
          "round two also listed 4.1% and 4.3% (PREREG_FINEGRID4.md)": "4.1%, 4.3%, 4.21%, 4.22%, and 4.23%" in _rd("PREREG_FINEGRID4.md"),
          "candidate list shaped by earlier results (PREREG_DLITE.md)": "candidate list" in _rd("PREREG_DLITE.md") and "shaped by earlier test-fold results" in _rd("PREREG_DLITE.md"),
-         "no result file for 4.1% / 4.3% is shipped": not [f for f in os.listdir(RES) if f.startswith(("finegrid4_N0", "finegrid4_N4", "finegrid4_ckpt"))]}
+         "no result file for 4.1% is shipped (4.3% repeats the 4.28% pattern)": not [f for f in os.listdir(RES) if f.startswith(("finegrid4_N0", "finegrid4_N4", "finegrid4_ckpt"))],
+         "stress conditions were already run when the fine grids were planned (PREREG_FINEGRID.md)": "already frozen and run" in flat(_rd("PREREG_FINEGRID.md")),
+         "the sweeps and stress conditions listed in the text have run files": all(os.path.exists(os.path.join(RES, f)) for f in (
+             "phys_phase_b_noise0_runs.csv", "phys_phase_b_noise10_runs.csv", "phys_phase_b_noise20_runs.csv", "finegrid_N02_runs.csv",
+             "finegrid_N04_runs.csv", "finegrid_N06_runs.csv", "finegrid_N08_runs.csv", "dlite_N30_runs.csv", "dlite_N40_runs.csv", "dlite_BND_runs.csv")),
+         "the candidates of PF are EF, L8, J, M and JM (results/phase_a/phys2_selection.csv)":
+             set(pd.read_csv(os.path.join(RES, "phase_a", "phys2_selection.csv")).columns[4:]) ==
+             {"EF-GBTSVM", "EF-GBTSVM-L8", "EF-GBTSVM-J", "EF-GBTSVM-M", "EF-GBTSVM-JM"}}
 print("Section 3.5: the statements about the earlier search are supported by the shipped protocol files:",
-      ok(all(_prov.values()) and "had been the planned primary model of the first experiment" in flat(src)
-         and "the 6.2\\%--7.8\\% grid had been added because PF ranked first at 6\\%" in flat(src), f"provenance {[k for k, v in _prov.items() if not v]}"))
+      ok(all(_prov.values()) and "as its planned primary model" in flat(src)
+         and "The analysis script of the first full run on these features names EF-GBTSVM-PF" in flat(src)
+         and "The candidate list of PF (EF, L8, J, M, JM) was likewise shaped by earlier test-fold results on an earlier feature set" in flat(src)
+         and "According to the protocol files, sweeps at 0, 2, 4, 6, 8, 10 and 20\\%, the three stress conditions and a grid over 6.2\\%--7.8\\%" in flat(src)
+         and "were run before the 4.2\\%--5.8\\% search was requested" in flat(src)
+         and "listed thirty requests (twenty-eight distinct rates; 4.3\\% and 4.4\\% were each requested twice)" in flat(src)
+         and "(our account; the repository does not record why)" in flat(src)
+         and "(level on AUC with one classifier outside the twelve)" in flat(src)
+         and "the first has no result in the repository, and the second flips the labels of the 4.28\\% pattern, whose result stands for it" in flat(src)
+         and "that grid was added because PF ranked first at 6\\%" in flat(src), f"provenance {[k for k, v in _prov.items() if not v]}"))
+
+# ---- 6e. Section 4.1: the accuracy-objective rerun covers six models; five are unchanged, HF-GBTSVM is not
+_ao = {m: acc_obj.loc[m].round(2) for m in SIX}
+_same = [m for m in SIX if m != "HF-GBTSVM" and all(f2(_ao[m][f"{k}_mean"]) == f2(g(m, "0%", f"{k}_mean")) for k in METRICS)]
+_ro = pd.read_csv(os.path.join(RES, "accuracy_objective_0pct_six_models.csv"))
+_perfold_same = all(
+    abs(pf[(pf.model == m) & (pf.condition == "0%")].sort_values("run")[METRICS].values
+        - _ro[_ro.model == m].sort_values("run")[METRICS].values).max() < 1e-4
+    for m in _same)
+print("Section 4.1: accuracy-objective rerun of six models; J, GBTSVM, EF-TSVM, RBF-SVM and the threshold are unchanged, HF-GBTSVM falls to 95.13, J stays ahead of the other five:",
+      ok(set(_ro.model) == set(SIX) and len(_ro) == 24 and sorted(_same) == sorted(set(SIX) - {"HF-GBTSVM"}) and _perfold_same
+         and f2(g("HF-GBTSVM", "0%", "ACC_mean")) == "96.47" and f2(_ao["HF-GBTSVM"]["ACC_mean"]) == "95.13"
+         and all(_ao["EF-GBTSVM-J"]["ACC_mean"] > _ao[m]["ACC_mean"] for m in SIX if m != "EF-GBTSVM-J")
+         and "For six of the models (J, GBTSVM, HF-GBTSVM, EF-TSVM, RBF-SVM and the single-feature threshold)" in flat(src)
+         and "under a protocol whose SHA-256 file states that it was written before the fits" in flat(src)
+         and "states that it was written before the fits, and an addendum on rank ties followed" in flat(src)
+         and "five of them give the same per-fold results as the archived run (J: 97.21\\% ACC, 97.23\\% BACC, 97.19\\% F1 and 99.98\\% AUC)" in flat(src)
+         and "and J remains ahead of the other five on ACC" in flat(src)
+         and "The other six models (EF-GBTSVM, -W, -L, -A, -L8 and -PF) were not repeated" in flat(src),
+         f"unchanged {_same}, rows {len(_ro)}"))
+
+# ---- 6f. the raw run files hold more than the six tabulated models at most conditions (supplement, abstract, conclusion, README)
+_five = {"EF-GBTSVM", "EF-GBTSVM-W", "EF-GBTSVM-L", "EF-GBTSVM-A", "EF-GBTSVM-L8"}
+_runfiles = (["phys_phase_b_noise10_runs.csv", "phys_phase_b_noise20_runs.csv"] + [f"finegrid_N0{n}_runs.csv" for n in (2, 4, 6, 8)]
+             + [f"finegrid2_N0{n}_runs.csv" for n in (62, 64, 66, 68, 70, 72, 74, 76, 78)]
+             + [f"finegrid3_N0{n}_runs.csv" for n in (42, 44, 46, 48, 50, 52, 54, 56, 58)]
+             + ["finegrid5_N437_runs.csv", "dlite_N30_runs.csv", "dlite_N40_runs.csv", "dlite_BND_runs.csv"])
+_with_five = [f for f in _runfiles if _five <= set(pd.read_csv(os.path.join(RES, f)).model)]
+print("Supplement: the raw run files hold rows of EF-GBTSVM, -W, -L, -A and -L8 at 18 of the 28 conditions other than 0% and 4.28%; the main text says six models are tabulated:",
+      ok(len(_runfiles) == 28 and len(_with_five) == 18 and "at 18 of the other 28 conditions" in flat(sup)
+         and flat(src).count("for the six of the twelve models that were run at every one of them") == 2, f"{len(_with_five)} of {len(_runfiles)}"))
+
+# ---- 6g. further statements of Sections 4.1, 4.4 and 4.5 recomputed from the result files
+rk = lambda m, c, met: int(fam[(fam.model == m) & (fam.condition == c)][f"{met}_rank"].iloc[0])
+_ext = (all(rk("EF-TSVM", "4.28%", k) == 12 for k in ("ACC", "BACC", "F1")) and rk("EF-TSVM", "0%", "AUC") == 1
+        and all(rk("SVM", "0%", k) == 12 for k in ("ACC", "BACC", "F1")))
+print("Section 4.1: EF-TSVM is last on ACC, BACC and F1 at 4.28% and first on AUC at 0%; RBF-SVM is last on ACC, BACC and F1 at 0%:",
+      ok(_ext and "EF-TSVM and RBF-SVM sit at the extremes of the pool" in flat(src), "extremes"))
+_spread = cellacc["4.28%"].max(axis=1) - cellacc["4.28%"].min(axis=1)
+_a_l8 = abs(pw("EF-GBTSVM-A", "4.28%") - pw("EF-GBTSVM-L8", "0%")).max()
+print("Section 4.5 and 4.8: J has the narrowest per-cell spread of the twelve at 4.28% (1.79 points); EF-GBTSVM-A at 4.28% equals L8 at 0% in every fold:",
+      ok(_spread.idxmin() == "EF-GBTSVM-J" and f2(_spread.min()) == "1.79" and _a_l8 < 1e-9
+         and "reproduces, fold by fold, L8's test metrics at 0\\%" in flat(src), f"spread {_spread.round(2).to_dict()}, A-L8 deviation {_a_l8:.1e}"))
+_dev = 0.0
+for _m in [m for m in TWELVE if m not in ("EF-GBTSVM-PF", "Stump-fair")]:
+    for _f in range(4):
+        _z = np.load(os.path.join(RES, "rerun_preds", f"noise0_fold{_f}_{_m}.npz"))
+        _ref = float(pf[(pf.model == _m) & (pf.condition == "0%") & (pf.run == _f)].ACC.iloc[0])
+        _dev = max(_dev, abs(float((_z["y_true"] == _z["y_pred"]).mean()) * 100 - _ref))
+print("Section 4.4: the saved 0% predictions of the ten fitted models reproduce the archived per-fold accuracies:",
+      ok(_dev < 1e-5 and "come from a repeat of the 0\\% run" in flat(src), f"largest deviation {_dev:.2e}"))
 
 
-# ---- humanisation guard: the humanised wording must be what is compiled (a regenerated supp.tex would silently revert it)
+# ---- final wording guard: the edited wording must be what is compiled (a regenerated supp.tex would silently revert it)
 _mt = io.open("main.tex", encoding="utf-8").read()
 _st = io.open("supp.tex", encoding="utf-8").read()
 _hum = {"main abstract": "A battery-management system often has to call a cycle healthy or degraded" in _mt,
         "main conclusion": "first among the twelve classifiers" in _mt,
         "supplement intro": "This supplement sits behind the main paper" in _st,
-        "supplement stress paragraph": "picks out the three stress conditions" in _st,
-        "no un-humanised supplement intro": "This supplement accompanies the main paper" not in _st}
-print("Humanised wording is what is compiled:", ok(all(_hum.values()), f"humanisation {[k for k, v in _hum.items() if not v]}"),
+        "supplement stress paragraph": "picks out the three stress conditions" in _st}
+print("Final wording is what is compiled:", ok(all(_hum.values()), f"final wording {[k for k, v in _hum.items() if not v]}"),
       [k for k, v in _hum.items() if not v] or "")
 
 # ---- 7. LaTeX and placement

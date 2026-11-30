@@ -6,12 +6,12 @@ Every value is read from results/ (finegrid6_twelve_summary.csv, finegrid6_twelv
 finegrid6_N428_runs.csv, phase_b_train_gap.csv, rerun_preds/*.npz); nothing is typed in here. Figures are drawn at the
 width they are printed at (scale 1.0), lettering 7.5 pt or larger.
 
-  fig_sweep.pdf       (a) ACC, (b) BACC heatmaps with twelve-model ranks, (c) ACC rank heatmap
-  fig_profiles.pdf    (a) 0% and (b) 4.28% four-metric profiles, (c) J vs the best of the other eleven (ACC)
-  fig_percell.pdf     (a) per-cell points, (b) boxes, (c) grouped bars
-  fig_confusion.pdf   pooled confusion matrices at 0% for the ten fitted models
-  fig_runtime.pdf     (a) fit time, (b) search time, (c) training minus test accuracy
-  fig_roc.pdf         per-cell ROC curves at 0% for the ten fitted models (supplement)
+  fig_twelve_heatmap.pdf  (a) ACC, (b) BACC heatmaps with twelve-model ranks, (c) ACC rank heatmap
+  fig_profiles.pdf        (a) 0% and (b) 4.28% four-metric profiles, (c) J vs the best of the other eleven (ACC)
+  fig_percell.pdf         (a) per-cell points, (b) boxes, (c) grouped bars
+  fig_confusion.pdf       pooled confusion matrices at 0% for the ten fitted models
+  fig_runtime.pdf         (a) fit time, (b) search time, (c) training minus test accuracy
+  fig_roc.pdf             per-cell ROC curves at 0% for the ten fitted models (supplement)
 """
 import os
 from pathlib import Path
@@ -123,7 +123,7 @@ ax.set_title("(c) ACC rank")
 ax.set_xlabel("training-label condition")
 fig.colorbar(imr, cax=ax_in(fig, xr + PWr + .09, B, .14, H - B - T), ticks=[1, 4, 7, 10], label="rank of twelve (1 = best)")
 assert xr + PWr + .09 + .14 + .42 <= TW + 1e-6, xr + PWr + .23
-save(fig, "fig_sweep.pdf")
+save(fig, "fig_twelve_heatmap.pdf")
 
 # ---------------------------------------------------------------- B: profiles + J vs best of the other eleven
 H = 3.30

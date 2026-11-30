@@ -25,9 +25,9 @@ Duplicate pattern. The 4.37 % pattern repeats the flips of 4.4 % exactly, so bot
 conditions hold 29 distinct flip patterns.
 
 If results/nasa_0_accobjective/runs_all_fitted_models.csv exists (written by run_nasa_0_acc_rank.py; that output folder is not shipped
-because the rerun also fitted classifiers that the paper does not use), the per-fold rows of EF-GBTSVM-J, GBTSVM and HF-GBTSVM from
-that rerun (0 % noise, every model tuned by accuracy; Section 4.1 of the paper) are written to
-results/accuracy_objective_0pct_three_models.csv, the file the paper's checks read.
+because the rerun also fitted classifiers that the paper does not use), the per-fold rows of the six models of the paper that the
+rerun contains (EF-GBTSVM-J, GBTSVM, HF-GBTSVM, EF-TSVM, RBF-SVM and the single-feature threshold; 0 % noise, every model tuned by
+accuracy; Section 4.1 of the paper) are written to results/accuracy_objective_0pct_six_models.csv, the file the paper's checks read.
 """
 import os
 
@@ -107,9 +107,9 @@ def accuracy_objective_subset():
     if not os.path.exists(src):
         return None
     d = pd.read_csv(src)
-    d = d[d.model.isin(["EF-GBTSVM-J", "GBTSVM", "HF-GBTSVM"])][["model", "run", "ACC", "BACC", "F1", "AUC"]]
+    d = d[d.model.isin(SIX)][["model", "run", "ACC", "BACC", "F1", "AUC"]]
     d = d.sort_values(["model", "run"]).reset_index(drop=True)
-    out = os.path.join(RES, "accuracy_objective_0pct_three_models.csv")
+    out = os.path.join(RES, "accuracy_objective_0pct_six_models.csv")
     d.to_csv(out, index=False, float_format="%.6f")
     return out
 
@@ -120,4 +120,4 @@ if __name__ == "__main__":
     print(f"{df.condition.nunique()} conditions x {len(SIX)} models -> {os.path.relpath(OUT, HERE)}")
     sub = accuracy_objective_subset()
     if sub:
-        print(f"accuracy-objective rerun (three models) -> {os.path.relpath(sub, HERE)}")
+        print(f"accuracy-objective rerun (six models) -> {os.path.relpath(sub, HERE)}")

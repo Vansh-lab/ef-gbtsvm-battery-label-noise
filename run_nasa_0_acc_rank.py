@@ -2,9 +2,10 @@
 
 Protocol: PREREG_NASA_0_ACC_RANK.md. This does not alter the feature CSV or labels.
 It writes isolated per-fold checkpoints and the per-fold rows of every model of the rerun (results/nasa_0_accobjective/, not shipped:
-the rerun also fitted classifiers that the paper does not use). The summary printed and saved here is restricted to the three models
-the paper uses in Section 4.1 (EF-GBTSVM-J, GBTSVM, HF-GBTSVM); the protocol asked for ranks over the whole pool of that time, and
-only this reporting step was changed afterwards, not the fitting.
+the rerun also fitted classifiers that the paper does not use). The summary printed and saved here is restricted to the six models
+of the paper that the rerun contains and that Section 4.1 uses (EF-GBTSVM-J, GBTSVM, HF-GBTSVM, EF-TSVM, RBF-SVM and the single-feature
+threshold); the protocol asked for ranks over the whole pool of that time, and only this reporting step was changed afterwards, not the
+fitting.
 """
 from __future__ import annotations
 
@@ -29,7 +30,7 @@ N_ITER = 150
 N_JOBS = 2
 MODELS = ["EF-GBTSVM-J", "GBTSVM", "HF-GBTSVM", "EF-TSVM", "TSVM",
           "SVM", "RVFL", "RandomForest", "MLP", "XGBoost"]
-PAPER_MODELS = ["EF-GBTSVM-J", "GBTSVM", "HF-GBTSVM"]   # the models of this rerun that the paper uses
+PAPER_MODELS = ["EF-GBTSVM-J", "GBTSVM", "HF-GBTSVM", "EF-TSVM", "SVM", "Stump-fair"]   # the models of this rerun that the paper uses
 
 
 def stump_acc_fold(X, y, groups, tr, te, feature_names, fold):
@@ -119,7 +120,7 @@ def main():
         out[f"{metric}_mean"] = means[metric].to_numpy()
         out[f"{metric}_sd"] = sds[metric].to_numpy()
     out.to_csv(os.path.join(OUT, "summary_paper_models.csv"), index=False, float_format="%.6f")
-    print("\n=== Summary of the three models the paper uses (mean across four held-out cells) ===")
+    print("\n=== Summary of the six models the paper uses (mean across four held-out cells) ===")
     print(out.to_string(index=False))
 
 

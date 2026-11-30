@@ -38,3 +38,4 @@ results/rerun_preds/noise*_fold*_RandomForest.npz
 results/rerun_preds/noise*_fold*_MLP.npz
 results/rerun_preds/noise*_fold*_XGBoost.npz
 results/finegrid[3-6]_ckpt/
+results/finegrid4_N*_runs.csv
