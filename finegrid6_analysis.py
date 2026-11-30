@@ -1,36 +1,39 @@
-"""Within-family analysis of PREREG_FINEGRID6.md (post hoc, exploratory). Data only; no test, no claim.
+"""Helpers of the twelve-model comparison of the paper (Table 5): the per-fold rounding, the reconstruction of EF-GBTSVM-PF and the
+mean / standard deviation / rank summary. Data only; no test, no claim (post hoc, exploratory).
 
-    python finegrid6_analysis.py [--zero-only]
+    python finegrid6_twelve.py        # the analysis: per-fold values, means, standard deviations and ranks of the twelve models
+
+This module only holds the helpers finegrid6_twelve.py uses; running it directly runs that analysis.
 
 Inputs
-  results/phys_phase_b_noise0_runs.csv     Phase B at 0% (15 models x 4 folds)
-  phys_stump.stump_runs(0.0, "fair")       Stump-fair at 0%, as in phase_b_analysis.py
-  results/finegrid5_N428_runs.csv          J, GBTSVM, HF-GBTSVM and the baselines at the 4.28% pattern
+  results/phys_phase_b_noise0_runs.csv     the clean-label run (rows of the paper's models are read)
+  results/phys_stump_fair_runs.csv         the single-feature threshold at 0% (save_stump_runs.py)
+  results/finegrid5_N428_runs.csv          EF-GBTSVM-J, GBTSVM, HF-GBTSVM, EF-TSVM, RBF-SVM and the threshold at the 4.28% pattern
   results/finegrid6_N428_runs.csv          EF-GBTSVM, -W, -L, -A, -L8 at the 4.28% pattern (run_finegrid6.py)
   results/phase_a/phys2_selection.csv      per-fold selection that defines EF-GBTSVM-PF (L8, J, L8, L8)
-Outputs
-  results/finegrid6_family9_per_fold.csv   per fold values of the nine models, both conditions
-  results/finegrid6_family9_summary.csv    mean, std (ddof = 1) and nine-model rank of ACC/BACC/F1/AUC, both conditions
-  results/finegrid6_seventeen_0pct.csv     the seventeen-model comparison at 0% with seventeen-model ranks
+Outputs (finegrid6_twelve.py)
+  results/finegrid6_twelve_per_fold.csv    per-fold values of the twelve models, both conditions
+  results/finegrid6_twelve_summary.csv     mean, std (ddof = 1) and twelve-model rank of ACC/BACC/F1/AUC, both conditions
 
-Rank rule (PREREG_FINEGRID6.md section 4 and its addendum): descending means, ties share the lowest rank. Per fold
-values are rounded to 6 decimals before averaging and the means are rounded to 6 decimals before ranking, because the
-metrics are count fractions whose last float bits differ between a CSV and a live computation (the same rounding as
-phase_b_analysis.py); without it genuine ties go undetected.
+Rank rule (PREREG_FINEGRID6.md section 4 and its addendum): descending means, ties share the lowest rank (competition ranking).
+Per-fold values are rounded to 6 decimals before averaging and the means are rounded to 6 decimals before ranking, because the
+metrics are count fractions whose last float bits differ between a CSV and a live computation; without it genuine ties go undetected.
 """
-import sys
+import os
 
-import numpy as np
 import pandas as pd
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(HERE, "results")
 METRICS = ["ACC", "BACC", "F1", "AUC"]
 FAMILY9 = ["EF-GBTSVM-J", "EF-GBTSVM-PF", "EF-GBTSVM-L8", "EF-GBTSVM-W", "EF-GBTSVM-L", "EF-GBTSVM-A",
            "EF-GBTSVM", "HF-GBTSVM", "GBTSVM"]
 PRIMARY = "EF-GBTSVM-PF"
-SEL = "results/phase_a/phys2_selection.csv"
+SEL = os.path.join(RES, "phase_a", "phys2_selection.csv")
 
 
 def add_pf(df):
+    """Append the rows of EF-GBTSVM-PF: on each held-out cell the row of the variant that cell's own inner CV selected."""
     sel = pd.read_csv(SEL)
     rows = [df[(df["run"] == int(r.fold)) & (df["model"] == r.selected)] for r in sel.itertuples()]
     pick = pd.concat(rows)
@@ -39,24 +42,13 @@ def add_pf(df):
 
 
 def zero():
-    from phys_stump import stump_runs
-    d = pd.read_csv("results/phys_phase_b_noise0_runs.csv")[["run", "model"] + METRICS]
-    fair = stump_runs(0.0, "fair")[["run", "model"] + METRICS]
+    """Per-fold values of the clean-label run (6 decimals), the single-feature threshold and EF-GBTSVM-PF included."""
+    d = pd.read_csv(os.path.join(RES, "phys_phase_b_noise0_runs.csv"))[["run", "model"] + METRICS]
+    s = pd.read_csv(os.path.join(RES, "phys_stump_fair_runs.csv"))
+    fair = s[s["noise_pct"] == 0][["run", "model"] + METRICS]
     d = pd.concat([d, fair], ignore_index=True)
     d[METRICS] = d[METRICS].round(6)
     return add_pf(d)
-
-
-def n428():
-    a = pd.read_csv("results/finegrid5_N428_runs.csv")
-    a = a[a["model"].isin(["EF-GBTSVM-J", "GBTSVM", "HF-GBTSVM"])][["run", "model"] + METRICS]
-    b = pd.read_csv("results/finegrid6_N428_runs.csv")[["run", "model"] + METRICS]
-    d = pd.concat([a, b], ignore_index=True)
-    d[METRICS] = d[METRICS].round(6)
-    d = add_pf(d)
-    cnt = d.groupby("model").size()
-    assert (cnt == 4).all() and set(FAMILY9) <= set(cnt.index), cnt.to_dict()
-    return d
 
 
 def summarise(d, models, label):
@@ -74,34 +66,6 @@ def summarise(d, models, label):
     return out.reset_index()
 
 
-def main():
-    zero_only = "--zero-only" in sys.argv
-    z = zero()
-    fam = [summarise(z, FAMILY9, "0%")]
-    per_fold = [z[z["model"].isin(FAMILY9)].assign(condition="0%")]
-    all17 = sorted(z["model"].unique())
-    assert len(all17) == 17, all17
-    s17 = summarise(z, all17, "0%")
-    s17.to_csv("results/finegrid6_seventeen_0pct.csv", index=False)
-    old = pd.read_csv("results/phase_b_summary_table.csv")
-    old = old[old.noise_pct == 0].set_index("model")
-    bad = [(r.model, "ACC", int(r.ACC_rank), int(old.loc[r.model, "rank_ACC_all17"])) for r in s17.itertuples()
-           if int(r.ACC_rank) != int(old.loc[r.model, "rank_ACC_all17"])]
-    bad += [(r.model, "BACC", int(r.BACC_rank), int(old.loc[r.model, "rank_BACC_all17"])) for r in s17.itertuples()
-            if int(r.BACC_rank) != int(old.loc[r.model, "rank_BACC_all17"])]
-    print("seventeen-model 0% table written;", len(s17), "rows; rank differences against phase_b_summary_table.csv "
-          "(model, metric, here, there):", bad or "none")
-    if not zero_only:
-        n = n428()
-        fam.append(summarise(n, FAMILY9, "4.28%"))
-        per_fold.append(n[n["model"].isin(FAMILY9)].assign(condition="4.28%"))
-    pd.concat(fam, ignore_index=True).to_csv("results/finegrid6_family9_summary.csv", index=False)
-    pd.concat(per_fold, ignore_index=True)[["condition", "model", "run"] + METRICS].sort_values(
-        ["condition", "model", "run"]).to_csv("results/finegrid6_family9_per_fold.csv", index=False)
-    show = pd.concat(fam, ignore_index=True)
-    pd.set_option("display.width", 250)
-    print(show.round(2).to_string(index=False))
-
-
 if __name__ == "__main__":
+    from finegrid6_twelve import main
     main()

@@ -1,15 +1,3 @@
-"""Bounded exploratory scan representing the user's requested 4.24%–4.40% noise levels.
-Only two representative conditions are evaluated because integer label-flip counts make the
-17 requested levels collapse into three identical patterns; the 4.24%–4.27% group reuses the
-already-completed 4.2% runs. Full protocol is in PREREG_FINEGRID5_4p24_4p40.md.
-
-    python run_finegrid5.py N428 N437
-    python run_finegrid5.py --n-jobs 2
-
-All model grids, LOBO folds, inner CV, seeds, flips, tuning budgets, scorers and metrics are
-unchanged. Only requested rate keys and output names differ. Reports retain all requested
-percentage labels with duplicate levels marked as the same realization.
-"""'@; $s=$s.Substring(0,$i)+$doc+$s.Substring($j+3); Set-Content $p $s -Encoding utf8; @'
 # Bounded exploratory scan: requested 4.24%–4.40% label-noise levels
 
 This is a post-hoc scan requested after prior results were inspected. It is exploratory. It will report all requested levels and will stop after the distinct flip patterns represented below; no model, data, score, metric, or split will be altered to force rank 1.

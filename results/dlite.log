@@ -120,18 +120,18 @@ run2 MLP           ACC=80.36 BACC=63.33 F1=42.11 AUC=99.84 fit=0.13s  {'learning
 run2 XGBoost       ACC=86.31 BACC=81.49 F1=73.56 AUC=93.29 fit=0.19s  {'subsample': 1.0, 'n_estimators': 200, 'max_depth': 3, 'learning_rate': 0.03}
   fold 3: flipped 201/504 (39.9%), boundary set nan
 Traceback (most recent call last):
-  File "C:\Users\VANSH SACHAN\Downloads\ee_gbtsvm\run_dlite.py", line 186, in <module>
+  File "C:\Users\<user>\Downloads\ee_gbtsvm\run_dlite.py", line 186, in <module>
     sys.exit(main())
              ~~~~^^
-  File "C:\Users\VANSH SACHAN\Downloads\ee_gbtsvm\run_dlite.py", line 161, in main
+  File "C:\Users\<user>\Downloads\ee_gbtsvm\run_dlite.py", line 161, in main
     search.fit(Xtr, ytr, groups=gtr)
     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py", line 1336, in wrapper
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\base.py", line 1336, in wrapper
     return fit_method(estimator, *args, **kwargs)
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\model_selection\_search.py", line 1053, in fit
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\model_selection\_search.py", line 1053, in fit
     self._run_search(evaluate_candidates)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\model_selection\_search.py", line 2002, in _run_search
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\model_selection\_search.py", line 2002, in _run_search
     evaluate_candidates(
     ~~~~~~~~~~~~~~~~~~~^
         ParameterSampler(
@@ -142,30 +142,30 @@ Traceback (most recent call last):
         ^
     )
     ^
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\model_selection\_search.py", line 999, in evaluate_candidates
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\model_selection\_search.py", line 999, in evaluate_candidates
     out = parallel(
         delayed(_fit_and_score)(
     ...<13 lines>...
         )
     )
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\utils\parallel.py", line 91, in __call__
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\sklearn\utils\parallel.py", line 91, in __call__
     return super().__call__(iterable_with_config_and_warning_filters)
            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 2072, in __call__
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 2072, in __call__
     return output if self.return_generator else list(output)
                                                 ~~~~^^^^^^^^
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 1682, in _get_outputs
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 1682, in _get_outputs
     yield from self._retrieve()
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 1784, in _retrieve
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 1784, in _retrieve
     self._raise_error_fast()
     ~~~~~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 1859, in _raise_error_fast
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 1859, in _raise_error_fast
     error_job.get_result(self.timeout)
     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 758, in get_result
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 758, in get_result
     return self._return_or_raise()
            ~~~~~~~~~~~~~~~~~~~~~^^
-  File "C:\Users\VANSH SACHAN\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 773, in _return_or_raise
+  File "C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\joblib\parallel.py", line 773, in _return_or_raise
     raise self._result
 joblib.externals.loky.process_executor.TerminatedWorkerError: A worker process managed by the executor was unexpectedly terminated. This could be caused by a segmentation fault while calling the function or by an excessive memory usage causing the Operating System to kill the worker.
 

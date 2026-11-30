@@ -4,3 +4,10 @@ PREREG_FINEGRID6.sha256 -text
 PREREG_FINEGRID6_ADDENDUM.md -text
 PREREG_FINEGRID6_ADDENDUM.sha256 -text
 run_finegrid6.py -text
+# every file whose SHA-256 is frozen in run_finegrid5.py / PREREG_FINEGRID6.sha256 must keep its exact bytes on every platform
+run_experiments.py -text
+phys_stump.py -text
+phase_b_analysis.py -text
+efgbtsvm/*.py -text
+results/phase_a/phys2_selection.csv -text
+prereg/* -text

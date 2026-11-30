@@ -1,0 +1,92 @@
+{
+ "acc": {
+  "j_max": 98.47132,
+  "j_max_cond": "4.28%*",
+  "j_min": 63.95,
+  "j_min_cond": "boundary stress",
+  "n_j_best_of_six": 12,
+  "n_j_worst_of_six": 1,
+  "n_j_above_half": 22
+ },
+ "bacc": {
+  "j_max": 98.023837,
+  "j_max_cond": "5.2%",
+  "j_min": 65.28,
+  "j_min_cond": "boundary stress",
+  "n_j_best_of_six": 13,
+  "n_j_worst_of_six": 1,
+  "n_j_above_half": 25
+ },
+ "30% stress": {
+  "EF-GBTSVM-J": 93.91,
+  "GBTSVM": 75.8,
+  "HF-GBTSVM": 91.77,
+  "EF-TSVM": 65.04,
+  "SVM": 97.63,
+  "Stump-fair": 95.9
+ },
+ "30% stress_bacc": {
+  "EF-GBTSVM-J": 91.49,
+  "GBTSVM": 77.12,
+  "HF-GBTSVM": 85.91,
+  "EF-TSVM": 66.56,
+  "SVM": 97.53,
+  "Stump-fair": 94.77
+ },
+ "40% stress": {
+  "EF-GBTSVM-J": 96.23,
+  "GBTSVM": 67.91,
+  "HF-GBTSVM": 56.16,
+  "EF-TSVM": 50.84,
+  "SVM": 87.89,
+  "Stump-fair": 92.0
+ },
+ "40% stress_bacc": {
+  "EF-GBTSVM-J": 94.65,
+  "GBTSVM": 66.46,
+  "HF-GBTSVM": 65.45,
+  "EF-TSVM": 49.85,
+  "SVM": 89.6,
+  "Stump-fair": 93.28
+ },
+ "boundary stress": {
+  "EF-GBTSVM-J": 63.95,
+  "GBTSVM": 71.79,
+  "HF-GBTSVM": 86.85,
+  "EF-TSVM": 88.26,
+  "SVM": 86.9,
+  "Stump-fair": 75.84
+ },
+ "boundary stress_bacc": {
+  "EF-GBTSVM-J": 65.28,
+  "GBTSVM": 73.11,
+  "HF-GBTSVM": 87.74,
+  "EF-TSVM": 86.79,
+  "SVM": 88.48,
+  "Stump-fair": 73.33
+ },
+ "spread_acc": {
+  "min": 4.112554000000003,
+  "min_cond": "4.8%",
+  "max": 45.39,
+  "max_cond": "40% stress",
+  "median": 11.857412999999994,
+  "median_without_stress": 11.580085999999994,
+  "n_below_6": 4,
+  "widest_four": [
+   "40% stress",
+   "30% stress",
+   "20%",
+   "boundary stress"
+  ]
+ },
+ "n_conditions": 30,
+ "models": [
+  "EF-GBTSVM-J",
+  "GBTSVM",
+  "HF-GBTSVM",
+  "EF-TSVM",
+  "SVM",
+  "Stump-fair"
+ ]
+}

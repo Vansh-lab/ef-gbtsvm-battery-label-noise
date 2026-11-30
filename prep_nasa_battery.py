@@ -10,13 +10,11 @@ Features (only things a BMS can measure during a discharge; NO capacity / SOH):
          discharge_time, v_mean, v_min, v_std, v_start, v_end, t_mean, t_max,
          t_rise, time_to_tmax, i_mean, time_to_v3p5, ambient_temp
          (+ cycle index only if --keep-cycle; it is a near-proxy for age)
-Column `battery` is the group id for leave-one-battery-out evaluation:
-    python run_experiments.py --data data/nasa_battery.csv --label-col degraded \
-           --group-col battery ...
+Column `battery` is the group id for leave-one-battery-out evaluation.
 
-Note: discharge_time correlates strongly with capacity (capacity = integral of
-current over time), so this task is easy for good models. That is physically
-legitimate, but state it in the paper, and report SOH-threshold sensitivity.
+Intermediate file: these whole-record features include timing summaries that carry a shared-recording cue (see the audit of
+B0005-B0007 in the paper), so no result of the paper is computed from this CSV. prep_phys_features.py reads it only to check that
+rows, battery order and labels match.
 """
 import argparse
 import os

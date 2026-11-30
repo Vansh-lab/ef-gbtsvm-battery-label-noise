@@ -1,0 +1,101 @@
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{subcaption}
+% Caption style: 'Fig. N.' under figures, 'Table N.' over tables.
+\captionsetup{labelsep=period,font=small,justification=justified}
+\captionsetup[figure]{name=Fig.}
+\captionsetup[table]{name=Table}
+\captionsetup[sub]{labelformat=parens,labelsep=space,font=footnotesize}
+\usepackage[hyphens]{url}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage{dblfloatfix}
+\definecolor{elsevierblue}{RGB}{0,115,152}
+\definecolor{proposedrow}{RGB}{226,237,247}
+\usepackage[colorlinks=true,linkcolor=elsevierblue,citecolor=elsevierblue,urlcolor=elsevierblue,breaklinks=true]{hyperref}
+\urlstyle{same}
+\graphicspath{{figures/}}
+\raggedbottom
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 1pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1pt minus 2pt}
+\setlength{\intextsep}{5pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{1em}
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.86}
+\renewcommand{\dbltopfraction}{0.88}
+\renewcommand{\dblfloatpagefraction}{0.86}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{2}
+\setcounter{dbltopnumber}{2}
+\newcommand{\proposed}{EF-GBTSVM-J$^{\dagger}$}
+\newcommand{\nz}{\%}
+% compact the reference list slightly so it does not spill a near-empty final page
+\makeatletter
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\footnotesize\oldthebibliography{#1}%
+  \setlength{\itemsep}{1.4pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}}
+\makeatother
+\abstracttitle{}
+\hypersetup{pdfauthor={},pdftitle={Supplementary material: A Leakage-Audited Battery Study of EF-GBTSVM-J under Retrospective Label Noise}}
+\biboptions{numbers,sort&compress}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{}
+\fancyhead[R]{Supplementary material to: Battery degradation classification under label noise}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{}
+  \fancyhead[R]{Supplementary material to: Battery degradation classification under label noise}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0.3pt}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\renewcommand{\theHtable}{S\arabic{table}}
+
+\begin{document}
+\begin{frontmatter}
+\title{\textbf{Supplementary material: A Leakage-Audited Battery Study of EF-GBTSVM-J under Retrospective Label Noise}}
+\begin{abstract}
+\noindent This supplement sits behind the main paper. It gathers the per-condition record for all thirty label-noise conditions we ran, kept to the six of the twelve models that were measured at every one of them --- EF-GBTSVM-J, GBTSVM, HF-GBTSVM, EF-TSVM, RBF-SVM and the single-feature threshold (Tables~\ref{tab:appall} and~\ref{tab:appallb} and Figs.~\ref{fig:allcond} and~\ref{fig:stress}) --- alongside the per-cell ROC curves at 0\% for the ten fitted models (Fig.~\ref{fig:roc}), each taken in turn. Only two of these conditions reach the main paper: clean labels and the 4.28\%--4.36\% flip pattern. Everything here is also in the project repository (\url{https://github.com/Vansh-lab/ef-gbtsvm-battery-label-noise}).
+\vspace{6pt}\noindent\parbox{\textwidth}{\centering\includegraphics[width=\textwidth]{fig_supp_allcond.pdf}\par\captionof{figure}{Mean test accuracy of the six models at every recorded label-noise condition, in the order of Table~\ref{tab:appall}. The dotted verticals mark the two conditions reported in the main paper. The horizontal axis is a list of separate experiments, not a dose axis, and neighbouring points are not equally spaced in noise.}\label{fig:allcond}}
+\end{abstract}
+\end{frontmatter}
+
+\section*{Every recorded noise condition}
+Tables~\ref{tab:appall} and \ref{tab:appallb} list the mean accuracy and mean balanced accuracy of the six models across all thirty label-noise conditions recorded in this project: the first two sweeps, at 0\%, 10\% and 20\% and at 2\%, 4\%, 6\% and 8\%; the exploratory 4.2\%--5.8\% and 6.2\%--7.8\% grids; the two patterns kept from the 4.24\%--4.40\% request, namely the representative 4.28\% pattern used in the main paper and the 4.37\% pattern; and the three stress conditions. Nothing is left out, including the conditions where the focal variant does poorly. The six remaining granular-ball models of the main paper (the EF-GBTSVM base and its -W, -L, -A, -L8 and -PF variants) are reported only at 0\% and at the 4.28\% pattern, so they have no entries here. The 4.37\% pattern repeats the flips of 4.4\% exactly, so the thirty conditions hold 29 distinct flip patterns, and every count below includes both rows.
+\begin{table*}[!t]\centering\scriptsize\setlength{\tabcolsep}{6pt}\caption{Mean accuracy (\%) of the six models at every recorded condition. J$^{\dagger}$ = EF-GBTSVM-J. The asterisk marks the pattern reported in the main paper.}\label{tab:appall}
+\input{tables/tab_s1_acc6.tex}\end{table*}
+Across the thirty conditions, J$^{\dagger}$ posts the highest accuracy of the six at 12 of them and the lowest at one, the boundary-concentrated condition, which comes nearest to the error mode a real annotation pipeline produces. Its accuracy tops at least three of the other five at 22 conditions. Balanced accuracy gives 13 and 1, and J stays ahead of at least three of the five at 25 conditions. Under boundary noise its accuracy drops to 63.95\% and climbs to 98.47\% at the 4.28\% pattern, 34.52 points apart; balanced accuracy goes from 65.28\% under boundary noise to 98.02\% at 5.2\%. That 4.28\% column in the main paper is one row of this supplement, picked after the rest had been seen.
+
+Fig.~\ref{fig:allcond} plots the same numbers as Table~\ref{tab:appall}, and in that form the shape of the whole record is visible at once. The best-to-worst gap among the six ranges from 4.11 points of accuracy at 4.8\% to 45.39 points at 40\% noise, with a median of 11.86 points, and it is under 6 points at only four conditions. The four widest gaps are at 20\% noise and at the three stress conditions, and at the stress conditions the orderings disagree with those at the low-rate conditions.
+\begin{figure}[!t]\centering\includegraphics[width=\columnwidth]{fig_supp_stress.pdf}
+\caption{Mean test accuracy under the three stress conditions for the six models. ``Boundary'' concentrates the flipped labels on cycles near the SOH 0.80 threshold instead of drawing them uniformly.}\label{fig:stress}\end{figure}
+Fig.~\ref{fig:stress} picks out the three stress conditions, and no two of them order the models the same way. At 30\% noise RBF-SVM is on top at 97.63\%, the single-feature threshold reaches 95.90\%, and J$^{\dagger}$ sits third at 93.91\%, above HF-GBTSVM at 91.77\%, GBTSVM at 75.80\% and EF-TSVM at 65.04\%. At 40\% noise J$^{\dagger}$ leads at 96.23\%, with the single-feature threshold at 92.00\% and RBF-SVM at 87.89\%. Under boundary noise J$^{\dagger}$ falls to last at 63.95\%, while EF-TSVM tops the group at 88.26\%, RBF-SVM reaches 86.90\% and HF-GBTSVM 86.85\%. Boundary noise flips half of the training cycles whose SOH lies between 0.75 and 0.85, which is 12.6\% to 17.9\% of the training labels depending on the fold. It is meant to mimic a measurement wobble near the threshold, which flips the label of a genuinely borderline cycle rather than a random one, and it is the condition on which J does worst of the six. One possible reason, which these experiments do not test, is that corrupted labels clustering at the decision boundary land in the same balls, so purity-driven splitting cannot dilute them.
+\begin{table*}[!t]\centering\scriptsize\setlength{\tabcolsep}{6pt}\caption{Mean balanced accuracy (\%) of the same six models at the same thirty conditions.}\label{tab:appallb}
+\input{tables/tab_s2_bacc6.tex}\end{table*}
+Over the full set of thirty conditions, what can be claimed changes from the two in the main paper. Of the six, J$^{\dagger}$ has the highest accuracy at 12 conditions and the highest balanced accuracy at 13, yet on each metric it is lowest at exactly one, the boundary condition. Neither count was fixed in advance. The sweeps and fine grids accumulated through the retrospective search described in Section~3.5 of the main paper, and the three stress conditions were planned separately, so the search procedure has influenced even the proportion of conditions at which J leads. The orderings change freely from one condition to the next, and the gaps between the six are seldom narrow: without the three stress conditions the median best-to-worst gap in accuracy is still 11.58 points. At the stress conditions J is first at 40\% noise but last under boundary noise.
+\begin{figure*}[!t]\centering\includegraphics[width=.83\textwidth]{fig_roc.pdf}\caption{Per-cell ROC curves at 0\% for the ten fitted models with saved scores.}\label{fig:roc}\end{figure*}
+The most defensible summary of this project treats the per-condition record in Tables~\ref{tab:appall} and \ref{tab:appallb} as primary, and reads the 4.28\% column of the main paper as one observation drawn from them after they had been seen. Fig.~\ref{fig:roc} uses saved clean-label scores for the ten fitted models; EF-GBTSVM-PF is the per-fold selection of fits already shown, and the single-feature threshold kept no scores. For every model shown, the curves hug the upper-left corner; this is the same compression that the AUC column of the twelve-model table of the main paper already shows, where eleven of the twelve AUC means exceed 99\% at 0\%. At clean labels, then, ranking quality is near-saturated, and it does almost nothing to separate these classifiers. They differ instead in where each one places its threshold, and that is what the confusion counts in the main paper measure. Scores were kept only at 0\%, so there is no matching comparison at the 4.28\% pattern; the ROC view rounds out the thresholded metrics without replacing them.
+
+Two cautions run through the whole record. First, the thirty conditions reuse the same four cells and the same twelve features, so they are not independent replications; a count such as ``J leads at twelve of thirty conditions'' describes this particular search and is not an estimate of how often J would lead on new cells. Second, the conditions were not fixed in advance: the sweep grew as earlier results were read, and the 4.28\% pattern of the main paper was chosen from inside it. Taken together, then, the record is most useful as a reminder that the two conditions in the main paper sit inside a wider set in which the ordering is far less favourable to the focal model; it is not a second benchmark to be ranked. Prospective evaluation on independent cells remains the only way to turn any of these descriptive counts into evidence.
+
+\end{document}

@@ -1,8 +1,7 @@
 """Phase A: choose an EF-GBTSVM variant by nested inner cross-validation on the
 training cells only.
 
-    python phase_a_inner_cv.py --data data/nasa_battery_phys.csv --name phys
-    python phase_a_inner_cv.py --data data/nasa_battery.csv --name base
+    python phase_a_inner_cv.py --data data/nasa_battery_phys.csv --name phys2
 
 For each outer fold the held-out test cell is removed first; nothing below uses it.
 Within the three training cells, each cell is the validation cell once. Every model is

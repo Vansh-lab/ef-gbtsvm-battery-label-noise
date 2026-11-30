@@ -5,3 +5,36 @@ __pycache__/
 data/raw/
 data/*.mat
 data/*.csv
+
+# build products of paper/source (README, section 2); the shipped PDFs and Word files are in paper/
+paper/source/*.aux
+paper/source/*.log
+paper/source/*.out
+paper/source/*.toc
+paper/source/*.spl
+paper/source/*.bbl
+paper/source/*.blg
+paper/source/*.fls
+paper/source/*.fdb_latexmk
+paper/source/main.pdf
+paper/source/supp.pdf
+paper/source/word/
+paper/source/layout_run.out
+paper/source/layout_best.json
+paper/source/main.tex.layout_best
+
+# outputs of the raw experiments that are not part of the paper (README, "About the recorded files")
+results/phys_phase_b_noise*_summary.csv
+results/phase_b_per_fold.csv
+results/phase_b_summary_table.csv
+results/phase_b_stats.txt
+results/phase_b_claims.txt
+results/rerun_preds/noise*_runs.csv
+results/rerun_preds/cv_*.csv
+results/nasa_0_accobjective/
+results/rerun_preds/noise*_fold*_TSVM.npz
+results/rerun_preds/noise*_fold*_RVFL.npz
+results/rerun_preds/noise*_fold*_RandomForest.npz
+results/rerun_preds/noise*_fold*_MLP.npz
+results/rerun_preds/noise*_fold*_XGBoost.npz
+results/finegrid[3-6]_ckpt/
